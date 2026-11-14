@@ -237,9 +237,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Initialize theme
     initializeTheme();
     
-    // Update copyright year
-    updateCopyrightYear();
-    
     // Track initial page view
     trackPageView('Portfolio Home');
     
@@ -261,3 +258,49 @@ window.utils = {
     copyToClipboard,
     applyTheme
 };
+
+// ===== SCROLL REVEAL =====
+// Fades sections/cards in as they enter the viewport. Skipped for users who
+// prefer reduced motion. Classes are removed after the fade so normal hover
+// transforms keep working.
+(function initScrollReveal() {
+    if (!('IntersectionObserver' in window)) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const SELECTOR = [
+        '.section-header', '.project-card', '.post-card', '.about-grid',
+        '.contact-content', '.skill-card', '.focus-tile', '.exp-item',
+        '.edu-item', '.award-item', '.pub-hero', '.footer-grid'
+    ].join(',');
+
+    const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            const el = entry.target;
+            io.unobserve(el);
+            el.classList.add('is-visible');
+            setTimeout(() => el.classList.remove('reveal', 'is-visible'), 700);
+        });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+
+    let queued = false;
+    const scan = () => {
+        queued = false;
+        document.querySelectorAll(SELECTOR).forEach((el) => {
+            if (el.dataset.revealed) return;
+            el.dataset.revealed = '1';
+            el.classList.add('reveal');
+            io.observe(el);
+        });
+    };
+    const queueScan = () => {
+        if (queued) return;
+        queued = true;
+        requestAnimationFrame(scan);
+    };
+
+    document.documentElement.classList.add('js-reveal');
+    const root = document.getElementById('app') || document.body;
+    new MutationObserver(queueScan).observe(root, { childList: true, subtree: true });
+    queueScan();
+})();

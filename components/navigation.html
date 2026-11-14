@@ -2,15 +2,11 @@
 <nav class="navbar" role="navigation" aria-label="Main navigation">
     <div class="nav-container">
         <div class="nav-logo">
-            <h2>PORTFOLIO</h2>
+            <a href="#home" aria-label="Sourabh Yadav — back to top">
+                <h2>SOURABH YADAV</h2>
+            </a>
         </div>
         <ul id="primary-menu" class="nav-menu" role="menubar">
-            <li class="nav-item" role="none">
-                <a href="#home" class="nav-link" role="menuitem">HOME</a>
-            </li>
-            <li class="nav-item" role="none">
-                <a href="#papers" class="nav-link" role="menuitem">FEATURED POSTS</a>
-            </li>
             <li class="nav-item" role="none">
                 <a href="#about" class="nav-link" role="menuitem">ABOUT</a>
             </li>
@@ -18,9 +14,9 @@
                 <a href="#projects" class="nav-link" role="menuitem">PROJECTS</a>
             </li>
             <li class="nav-item" role="none">
-                <a href="#contact" class="nav-link" role="menuitem">CONTACT</a>
+                <a href="#spotlight" class="nav-link" role="menuitem">SPOTLIGHT</a>
             </li>
-            <!-- PAGES dropdown -->
+            <!-- MORE dropdown: dedicated pages -->
             <li class="nav-item has-dropdown" role="none">
                 <button
                 class="nav-link dropdown-toggle"
@@ -29,32 +25,30 @@
                 aria-controls="pages-menu"
                 type="button"
                 >
-                KNOW MORE
+                MORE
                 <span class="caret" aria-hidden="true">▾</span>
                 </button>
                 <ul id="pages-menu" class="dropdown-menu" role="menu">
-                    <!-- Link to dedicated pages or sections as you prefer -->
+                    <li role="none"><a role="menuitem" href="#/experience"  aria-controls="experience">EXPERIENCE</a></li>
+                    <li role="none"><a role="menuitem" href="#/skills"      aria-controls="skills">EXPERTISE</a></li>
                     <li role="none"><a role="menuitem" href="#/patents"     aria-controls="patents">PATENTS</a></li>
                     <li role="none"><a role="menuitem" href="#/papers"      aria-controls="papers">PAPERS</a></li>
-                    <li role="none"><a role="menuitem" href="#/corporates"  aria-controls="corporates">CORPORATE ACHIEVEMENTS</a></li>
-                    <li role="none"><a role="menuitem" href="#/skills"      aria-controls="skills">EXPERTISE</a></li>
-                    <li role="none"><a role="menuitem" href="#/experience"  aria-controls="experience">EXPERIENCE</a></li>
+                    <li role="none"><a role="menuitem" href="#/corporates"  aria-controls="corporates">AWARDS</a></li>
                     <li role="none"><a role="menuitem" href="#/education"   aria-controls="education">EDUCATION</a></li>
-                </ul>   
-    
+                </ul>
             </li>
-            <!-- <li class="nav-item" role="none">
-                <a href="#meeting" class="nav-link nav-cta" role="menuitem">Book A Call</a>
-            </li> -->
+            <li class="nav-item" role="none">
+                <a href="#contact" class="nav-link nav-cta" role="menuitem">LET'S CONNECT</a>
+            </li>
         </ul>
-        <div class="hamburger" aria-label="Toggle navigation menu" type="button"
+        <button class="hamburger" type="button"
         aria-label="Open menu"
         aria-controls="primary-menu"
         aria-expanded="false">
             <span class="bar"></span>
             <span class="bar"></span>
             <span class="bar"></span>
-        </div>
+        </button>
     </div>
 </nav>
 

@@ -28,6 +28,17 @@
     margin: 0;
 }
 
+.nav-logo a {
+  text-decoration: none;   /* underline hata dega */
+  color: inherit;          /* same color rakhega jo pehle tha */
+}
+
+.nav-logo a:hover {
+  text-decoration: underline;
+  text-decoration-color:  3px solid  var(--black); 
+  padding-bottom: 4px;
+}
+
 .nav-menu {
     display: flex;
     list-style: none;
@@ -272,10 +283,29 @@
     pointer-events: none;
 }
 
+/* Advisory strip */
+.hero-advisory{
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  margin-bottom: 0.9rem;
+  color: var(--avg--light);
+}
+.hero-advisory .tagline{
+  font-weight: 600;
+  letter-spacing: .09rem;
+  font-size: clamp(0.95rem, 0.8rem + 0.5vw, 1.15rem);
+}
+@media (max-width: 640px){
+  .hero-advisory{gap: 8px 10px;}
+  .hero-advisory .badges span{font-size: .8rem; padding: 5px 9px;}
+}
+
 
 /* Support both spellings */
 .hero-stats { 
-  margin-top: 1.75rem; 
+  /* margin-top: 1.40rem;  */
   display: grid; 
   grid-template-columns: repeat(3, minmax(0,1fr)); 
   gap: 1.75rem;

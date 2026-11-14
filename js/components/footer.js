@@ -69,19 +69,6 @@ export function initializeFooter() {
         const currentYear = new Date().getFullYear();
         copyrightYear.textContent = currentYear;
         console.log('Footer JS: Copyright year updated to:', currentYear);
-    } else {
-        console.warn('Footer JS: Copyright year element not found');
-        // Try to find it again after a short delay
-        setTimeout(() => {
-            const retryElement = document.querySelector('.copyright-year') || document.getElementById('copyright-year');
-            if (retryElement) {
-                const currentYear = new Date().getFullYear();
-                retryElement.textContent = currentYear;
-                console.log('Footer JS: Copyright year updated on retry to:', currentYear);
-            } else {
-                console.error('Footer JS: Copyright year element still not found after retry');
-            }
-        }, 100);
     }
 
     // Add mutation observer to watch for DOM changes
@@ -127,7 +114,7 @@ export function initializeFooter() {
     }
 
     // Footer links with proper navigation handling
-    const footerLinks = document.querySelectorAll('footer a[href^="#"]');
+    const footerLinks = document.querySelectorAll('footer a[href^="#"]:not([href^="#/"])'); // page routes (#/...) are handled by the router
     footerLinks.forEach(link => {
         link.addEventListener('click', (e) => {
             e.preventDefault();

@@ -64,11 +64,6 @@ async function renderPage(id) {
     if (!VIEW) return; // viewport not ready yet
     VIEW.innerHTML = html;
 
-    // Page-specific styles (Skills needs its own component CSS)
-    if (id === 'skills') {
-       ensureStylesheet('skills-styles', 'css/components/skills.css');
-    }
-
     // Initialize page-specific JavaScript
     try {
       switch (id) {

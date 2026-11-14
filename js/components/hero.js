@@ -1,5 +1,7 @@
 // ===== HERO COMPONENT =====
 export function initializeHero() {
+    initStatCounters();
+
     const downloadCvBtn = document.getElementById('download-cv');
     
     if (downloadCvBtn) {
@@ -72,7 +74,8 @@ function showNotification(message, type = 'info') {
 }
 
 
-document.addEventListener('DOMContentLoaded', () => {
+// Count-up animation for hero stats (called from initializeHero, after the hero is injected)
+function initStatCounters() {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const els = document.querySelectorAll('.hero-stats .value');
   const animate = (el) => {
@@ -86,6 +89,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (p < 1) requestAnimationFrame(step);
     };
     requestAnimationFrame(step);
+    // Safety net: if animation frames are paused (background tab), still land on the real number
+    setTimeout(() => { el.textContent = target; }, duration + 150);
   };
   // Trigger only when visible
   const io = new IntersectionObserver((entries) => {
@@ -94,5 +99,5 @@ document.addEventListener('DOMContentLoaded', () => {
     }});
   }, { threshold: 0.4 });
   els.forEach(el => io.observe(el));
-});
+}
 

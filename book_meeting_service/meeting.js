@@ -3,6 +3,7 @@
 
   // ---- Date buttons (next 5 days)
   const dateRow = document.getElementById('dateRow');
+  if (!dateRow) return; // not a booking page (e.g. homepage) — nothing to set up
   const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
   const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
 

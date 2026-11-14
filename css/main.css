@@ -138,6 +138,9 @@
 
 [hidden] { display: none !important; }
 
+/* Router focuses the page heading for screen readers — don't draw a box around it */
+#app-main [tabindex="-1"]:focus { outline: none; }
+
 /* Ensure all backgrounds are black */
 html, body {
     background-color: #000000 !important;

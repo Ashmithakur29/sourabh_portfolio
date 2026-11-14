@@ -425,6 +425,7 @@ button.hamburger { background: none; border: 0; padding: 6px; }
   flex: 0 0 auto;
 }
 .exp-item.is-current .exp-company { color: var(--accent); }
+.exp-logo--rounded { border-radius: 8px; }
 
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--border-color); }

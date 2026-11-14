@@ -361,6 +361,35 @@ button.hamburger { background: none; border: 0; padding: 6px; }
 .skills .skill-chip { font-size: .85rem; padding: .45rem .8rem; }
 .skills .skill-chip:hover { background: var(--accent-a08); border-color: var(--accent-a50); box-shadow: none; }
 
+.cert-heading {
+  margin: 2.5rem 0 1rem;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--text-primary);
+}
+.cert-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 1rem;
+}
+.cert-item {
+  display: flex;
+  flex-direction: column;
+  gap: .3rem;
+  padding: 1rem 1.1rem;
+  border: 1px solid var(--border-color);
+  border-left: 3px solid var(--accent);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.cert-name { font-weight: 700; color: var(--text-primary); line-height: 1.35; }
+.cert-meta { font: 600 .78rem/1.4 var(--font-mono); color: var(--text-muted); }
+.cert-link { margin-top: auto; padding-top: .35rem; color: var(--accent); font-size: .85rem; font-weight: 600; text-decoration: none; }
+.cert-link:hover { text-decoration: underline; }
+
 @media (max-width: 1024px) {
   .focus-grid { grid-template-columns: repeat(2, 1fr); }
   .skills .skills-grid { grid-template-columns: repeat(2, 1fr); }
@@ -368,6 +397,34 @@ button.hamburger { background: none; border: 0; padding: 6px; }
 @media (max-width: 640px) {
   .focus-grid, .skills .skills-grid { grid-template-columns: 1fr; }
 }
+
+/* ---------- Papers page ---------- */
+.papers .pub-hero + .pub-hero { margin-top: 1.5rem; }
+.aside-card--text .aside-icon {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  color: var(--accent);
+  font-size: 3rem;
+  background:
+    linear-gradient(rgba(var(--accent-rgb), .08) 1px, transparent 1px) 0 0 / 24px 24px,
+    linear-gradient(90deg, rgba(var(--accent-rgb), .08) 1px, transparent 1px) 0 0 / 24px 24px,
+    radial-gradient(circle at 50% 50%, var(--accent-a15), transparent 70%),
+    var(--surface);
+}
+
+/* ---------- Experience: founder entry ---------- */
+.exp-logo--icon {
+  display: grid;
+  place-items: center;
+  width: 40px; height: 40px;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  color: var(--accent);
+  font-size: 1.1rem;
+  flex: 0 0 auto;
+}
+.exp-item.is-current .exp-company { color: var(--accent); }
 
 /* ---------- Footer ---------- */
 .footer { border-top: 1px solid var(--border-color); }

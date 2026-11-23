@@ -54,15 +54,8 @@ window.addEventListener('scroll', throttle(() => {
 
 // ===== ACCESSIBILITY FEATURES =====
 
-// Skip to main content functionality
-document.addEventListener('keydown', (e) => {
-    if (e.key === 'Tab' && e.target === document.body) {
-        const skipLink = document.querySelector('.skip-link');
-        if (skipLink) {
-            skipLink.focus();
-        }
-    }
-});
+// Skip link: it is the first element in <body>, so the first Tab reaches it naturally.
+// (Click handling is at the bottom of this file.)
 
 // Focus management for modals
 function trapFocus(element) {
@@ -304,3 +297,72 @@ window.utils = {
     new MutationObserver(queueScan).observe(root, { childList: true, subtree: true });
     queueScan();
 })();
+
+// ===== PROJECT FILTERS =====
+// Projects are injected later by the component loader, so use event delegation.
+// "All" shows the first 6 cards until "Show all projects" is pressed;
+// a category filter shows every card in that category.
+(function initProjectFilters() {
+    const INITIAL = 6;
+    let expanded = false;
+
+    const apply = (filter) => {
+        const cards = document.querySelectorAll('#projects-grid .project-card');
+        const moreBtn = document.getElementById('proj-show-all');
+        let shown = 0;
+        cards.forEach((card) => {
+            const match = filter === 'all' || card.dataset.cat === filter;
+            const withinLimit = filter !== 'all' || expanded || shown < INITIAL;
+            const visible = match && withinLimit;
+            card.hidden = !visible;
+            if (visible) shown++;
+        });
+        if (moreBtn) {
+            const total = cards.length;
+            moreBtn.hidden = filter !== 'all' || total <= INITIAL;
+            moreBtn.textContent = expanded ? 'Show fewer projects' : `Show all ${total} projects`;
+            moreBtn.setAttribute('aria-expanded', String(expanded));
+        }
+    };
+
+    const current = () => document.querySelector('.proj-filter.is-active')?.dataset.filter || 'all';
+
+    document.addEventListener('click', (e) => {
+        const btn = e.target.closest('.proj-filter');
+        if (btn) {
+            document.querySelectorAll('.proj-filter').forEach((b) => {
+                const on = b === btn;
+                b.classList.toggle('is-active', on);
+                b.setAttribute('aria-pressed', String(on));
+            });
+            apply(btn.dataset.filter);
+            return;
+        }
+        if (e.target.closest('#proj-show-all')) {
+            expanded = !expanded;
+            apply(current());
+            if (!expanded) document.getElementById('projects')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+    });
+
+    document.addEventListener('componentLoaded', (e) => {
+        if (e?.detail?.componentName === 'projects') apply('all');
+    });
+})();
+
+// ===== SKIP LINK =====
+// Jumps past the navigation to the current page's content: the open sub-page
+// (#app-main) if one is showing, otherwise the homepage hero. Handled in JS so the
+// hash never changes (a hash change would make the router return to the homepage).
+document.addEventListener('click', (e) => {
+    const skip = e.target.closest('.skip-link');
+    if (!skip) return;
+    e.preventDefault();
+    const view = document.getElementById('app-main');
+    const pageOpen = view && view.style.display !== 'none' && view.innerHTML.trim() !== '';
+    const target = pageOpen ? view : document.getElementById('content');
+    if (!target) return;
+    if (!target.hasAttribute('tabindex')) target.setAttribute('tabindex', '-1');
+    target.focus({ preventScroll: true });
+    target.scrollIntoView({ block: 'start' });
+});

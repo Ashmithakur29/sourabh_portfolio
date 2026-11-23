@@ -14,6 +14,18 @@ const ROUTE_TO_FILE = {
   skills: 'skills',
 };
 
+// Human-readable page names (used for the hidden H1 and the browser tab title)
+const PAGE_TITLES = {
+  experience: 'Experience',
+  education: 'Education',
+  patents: 'Patents',
+  papers: 'Research Papers',
+  corporates: 'Awards & Recognition',
+  skills: 'Expertise',
+};
+
+const HOME_TITLE = document.title;
+
 const PAGES  = Object.keys(ROUTE_TO_FILE);
 const DEFAULT_ROUTE = 'experience';
 
@@ -62,7 +74,11 @@ async function renderPage(id) {
     const html = await loadPageHTML(id);
     const VIEW = getView();
     if (!VIEW) return; // viewport not ready yet
-    VIEW.innerHTML = html;
+    // Each page gets one (visually hidden) H1 so screen-reader users know where they are;
+    // the router focuses it below, so TalkBack/VoiceOver announce the new page.
+    const title = PAGE_TITLES[id] || 'Page';
+    VIEW.innerHTML = `<h1 class="sr-only">Sourabh Yadav: ${title}</h1>` + html;
+    document.title = `${title} | Sourabh Yadav`;
 
     // Initialize page-specific JavaScript
     try {
@@ -123,7 +139,7 @@ function parsePageRoute() {
 }
 
 function setHomeVisible(visible) {
-  const ids = ['#hero-container', '#about-container', '#skills-container', '#projects-container', '#contact-container', '#meeting-container', '#page-container'];
+  const ids = ['#content', '#hero-container', '#about-container', '#skills-container', '#projects-container', '#contact-container', '#meeting-container', '#page-container'];
   ids.forEach(sel => {
     const el = document.querySelector(sel);
     if (el) {
@@ -166,6 +182,7 @@ function applyRoute() {
   } else {
     // No page route -> show homepage sections, hide page viewport
     setHomeVisible(true);
+    document.title = HOME_TITLE;
     const VIEW = getView();
     if (VIEW) VIEW.innerHTML = '';
     updateNavigationHighlight(); // Clear page highlighting

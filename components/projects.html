@@ -10,134 +10,337 @@
       <div class="section-divider"></div>
     </div>
 
-    <div class="projects-grid">
+    <!-- Category filters (handled in js/main.js) -->
+    <div class="proj-filters" role="group" aria-label="Filter projects by area">
+      <button type="button" class="proj-filter is-active" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" class="proj-filter" data-filter="agentic" aria-pressed="false">Agentic &amp; Gen AI</button>
+      <button type="button" class="proj-filter" data-filter="vision" aria-pressed="false">Document &amp; Vision AI</button>
+      <button type="button" class="proj-filter" data-filter="ondevice" aria-pressed="false">On-Device AI</button>
+      <button type="button" class="proj-filter" data-filter="data" aria-pressed="false">Data &amp; Consulting</button>
+    </div>
 
-      <!-- 1: Handwritten Signature Detection -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/doucument_scan.png" alt="Handwritten Signature Detection in Documents" loading="lazy">
+    <div class="projects-grid" id="projects-grid">
+
+      <!-- ============ AGENTIC & GEN AI ============ -->
+
+      <article class="project-card" data-cat="agentic">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-display"></i><span class="panel-caption">screen → plan → act</span>
         </div>
         <div class="project-content">
-          <h3>Handwritten Signature Detection in Documents</h3>
-          <p class="project-p">Led research and model development; created synthetic data to boost accuracy. Selected for Oracle AI LA launch. Includes 1 patent.</p>
+          <p class="project-meta">Oracle · 2025–26</p>
+          <h3>Multimodal GUI / Computer-Use Agent</h3>
+          <p class="project-p">End-to-end agentic system that operates web and desktop apps on its own. Multimodal screen understanding (layout, accessibility tree, structural parsing) feeds an orchestration layer of specialized models with LLM tool calling and REST back-end integration. Recognized by senior AI Science leadership; patent filed.</p>
           <div class="project-tech">
-            <span class="tech-tag">Python</span><span class="tech-tag">Deep Learning</span><span class="tech-tag">OCR</span><span class="tech-tag">Oracle AI</span>
+            <span class="tech-tag">Agentic AI</span><span class="tech-tag">Screen Understanding</span><span class="tech-tag">LLM Tool Calling</span><span class="tech-tag">VLMs</span>
           </div>
         </div>
       </article>
 
-      <!-- 2: Carbon - Object & Material Classifier -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/craban_app.png" alt="Carbon object and material classifier" loading="lazy">
+      <article class="project-card" data-cat="agentic">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-microphone-lines"></i><span class="panel-caption">speech ⇄ agent</span>
         </div>
         <div class="project-content">
-          <h3>Carbon — Object & Material Classifier</h3>
-          <p class="project-p">Mobile camera–based classifier using transfer learning (Inception V3). Trained on 20k+ images; suggested eco-friendly alternatives & disposal.</p>
+          <p class="project-meta">Oracle · 2025–26</p>
+          <h3>Real-Time Conversational Agent &amp; Evaluation Harness</h3>
+          <p class="project-p">Real-time STT/TTS voice layer for on-screen Q&amp;A, plus a structured annotation pipeline and evaluation harness to train and benchmark agents at scale, backed by a literature review of agentic AI.</p>
           <div class="project-tech">
-            <span class="tech-tag">TensorFlow</span><span class="tech-tag">Python</span><span class="tech-tag">Transfer Learning</span><span class="tech-tag">Android</span>
+            <span class="tech-tag">Conversational AI</span><span class="tech-tag">STT / TTS</span><span class="tech-tag">Agent Evaluation</span>
           </div>
         </div>
       </article>
 
-      <!-- 3: Wide Angle Shot (Selfie Panorama) -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/Selfie_Panorama.png" alt="Wide angle selfie panorama" loading="lazy">
+      <article class="project-card" data-cat="agentic">
+        <div class="project-image project-image--panel project-image--picstry" aria-hidden="true">
+          <img class="panel-logo" src="assets/logos/picstry.png" alt=""><span class="panel-caption">every picture has a story</span>
         </div>
         <div class="project-content">
-          <h3>Wide Angle Shot (Selfie Panorama)</h3>
-          <p class="project-p">Generated 120° panoramas from 3 front-camera captures using dual-homography stitching. Commercialized in Samsung devices.</p>
+          <p class="project-meta">Picstry AI · 2025–26</p>
+          <h3>Picstry AI: Photos That Speak</h3>
+          <p class="project-p">For someone who is blind, a photo doesn't tell its full story. Picstry describes your photos like a friend would: who is there, how they feel and why the moment matters, read aloud in your own language. Used by 4,000+ blind and low-vision people in 23 languages.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Multimodal AI</span><span class="tech-tag">Accessibility</span><span class="tech-tag">23 Languages</span><span class="tech-tag">Android &amp; iOS</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="agentic">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-closed-captioning"></i><span class="panel-caption">image → context → alt text</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Oracle · 2025</p>
+          <h3>Contextual Alt-Text Generation</h3>
+          <p class="project-p">Patented algorithm that describes enterprise images with brand context and dynamic memory, so screen-reader users get descriptions that actually fit the page.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Vision-Language Models</span><span class="tech-tag">Accessibility AI</span><span class="tech-tag">Patent</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="agentic">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-heart-pulse"></i><span class="panel-caption">retrieve → ground → answer</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">HealthTech · Maternity &amp; postpartum care · 2025</p>
+          <h3>RAG Clinical Assistant with Guardrails</h3>
+          <p class="project-p">HIPAA- and GDPR-compliant RAG assistant on AWS Bedrock with guardrails, hallucination controls and human-in-the-loop review for fact-grounded, personalized medical guidance and screening (design → PoC).</p>
+          <div class="project-tech">
+            <span class="tech-tag">RAG</span><span class="tech-tag">LLM Guardrails</span><span class="tech-tag">AWS Bedrock</span><span class="tech-tag">HealthTech</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ DOCUMENT & VISION AI ============ -->
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image">
+          <img src="assets/images/doucument_scan.png" alt="Handwritten signature detected in a scanned document" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Oracle · 2023</p>
+          <h3>Handwritten Signature Detection (Document AI)</h3>
+          <p class="project-p">Raised production accuracy from 60 → 98 mAP on handwriting/signature benchmarks using synthetic data, augmentation and stroke-matching features. Shipped in Oracle Document Understanding Services; 1 patent.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Document Understanding</span><span class="tech-tag">OCR &amp; Layout</span><span class="tech-tag">Object Detection</span><span class="tech-tag">Synthetic Data</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-truck"></i><span class="panel-caption">detect → track → count</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Oracle · 2023</p>
+          <h3>Axle Counting for Long Vehicles</h3>
+          <p class="project-p">Patented single-camera detection-and-tracking approach with a fine-tuned YOLOv8 model for a challenging camera viewpoint, built for real-time deployment on Oracle Cloud.</p>
+          <div class="project-tech">
+            <span class="tech-tag">YOLOv8</span><span class="tech-tag">Object Tracking</span><span class="tech-tag">Patent</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-person-running"></i><span class="panel-caption">keypoints → pose → activity</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Oracle · 2022</p>
+          <h3>Human Pose &amp; Activity Recognition</h3>
+          <p class="project-p">Custom real-time human-pose classifier on keypoints reaching 98% top-1 accuracy, plus a patented framework for fine-grained activity recognition.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Pose &amp; Keypoints</span><span class="tech-tag">Activity Recognition</span><span class="tech-tag">Real-Time</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image">
+          <img src="assets/images/face_recognition.png" alt="Face recognition trained with synthetic data" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Oracle · 2022 · Picstry AI · 2025</p>
+          <h3>Privacy-Preserving Face Matching</h3>
+          <p class="project-p">GAN/3D synthesis for privacy-aware synthetic faces, the right real-vs-synthetic data mix for training, and an on-device adaptive face matcher that recognizes a person from a single photo.</p>
+          <div class="project-tech">
+            <span class="tech-tag">GANs</span><span class="tech-tag">Synthetic Data</span><span class="tech-tag">Face Recognition</span><span class="tech-tag">On-Device</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image">
+          <img src="assets/images/Custom_Object_Tracking.png" alt="Custom object tracking for OCI AI services" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Oracle</p>
+          <h3>Custom Object Tracking (OCI AI Services)</h3>
+          <p class="project-p">Evaluated state-of-the-art trackers, defined the product flow, and launched support for customer use cases in OCI AI Services.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Object Tracking</span><span class="tech-tag">Python</span><span class="tech-tag">OCI AI</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image">
+          <img src="assets/images/detecting_counting.png" alt="People detection and counting in a look-down camera view" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Johnson Controls · 2019–21</p>
+          <h3>People Counting in Look-Down View</h3>
+          <p class="project-p">Custom YOLOv3 detector with an OCSort tracker for a novel top-down viewpoint. Anchor-box and skip-layer tuning drove 96% mAP on MERL Shopping and 98% mAP at a live customer site.</p>
+          <div class="project-tech">
+            <span class="tech-tag">YOLOv3</span><span class="tech-tag">OCSort</span><span class="tech-tag">Retail Analytics</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-helmet-safety"></i><span class="panel-caption">synthetic data + GAN</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Johnson Controls · 2022</p>
+          <h3>PPE Detection with Synthetic Data</h3>
+          <p class="project-p">Generated synthetic data under tight data constraints and trained a GAN and an object detector together, improving mAP by 20 points. Patent filed.</p>
+          <div class="project-tech">
+            <span class="tech-tag">GANs</span><span class="tech-tag">Object Detection</span><span class="tech-tag">Workplace Safety</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="vision">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-video"></i><span class="panel-caption">200+ live camera streams</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Johnson Controls · 2018–22</p>
+          <h3>Enterprise Video Analytics Platform</h3>
+          <p class="project-p">Loitering, perimeter and intrusion analytics plus optical-flow tracking for security products. Hybrid on-premise + AWS deployment handling 200+ simultaneous camera streams with RabbitMQ messaging and edge inference.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Video Analytics</span><span class="tech-tag">Optical Flow</span><span class="tech-tag">Edge + Cloud</span><span class="tech-tag">RabbitMQ</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ ON-DEVICE AI (SAMSUNG) ============ -->
+
+      <article class="project-card" data-cat="ondevice">
+        <div class="project-image">
+          <img src="assets/images/craban_app.png" alt="Carbon object and material classifier app" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Samsung R&amp;D · 2017</p>
+          <h3>Carbon: On-Device Material Classifier</h3>
+          <p class="project-p">InceptionV3 + coded-flash features for on-device Android inference, trained on 20K+ images, suggesting eco-friendly alternatives. Won C-Lab '17, reported to the CTO, and showcased at Samsung's global innovation event in South Korea.</p>
+          <div class="project-tech">
+            <span class="tech-tag">TensorFlow</span><span class="tech-tag">Transfer Learning</span><span class="tech-tag">On-Device AI</span><span class="tech-tag">Android</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="ondevice">
+        <div class="project-image">
+          <img src="assets/images/Selfie_Panorama.png" alt="Wide-angle selfie panorama" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Samsung R&amp;D · 2016</p>
+          <h3>Wide-Angle Selfie (Selfie Stitch)</h3>
+          <p class="project-p">120° panoramas from three front-camera captures using dual-homography stitching and seam carving to cut parallax errors. Published at IEEE ICME 2018 and shipped in Samsung Galaxy devices.</p>
           <div class="project-tech">
             <span class="tech-tag">Computer Vision</span><span class="tech-tag">Image Stitching</span><span class="tech-tag">Android</span>
           </div>
         </div>
       </article>
 
-      <!-- 4: 2D→3D Pseudo Depth Visualization -->
-      <article class="project-card">
+      <article class="project-card" data-cat="ondevice">
         <div class="project-image">
-          <img src="assets/images/2d_3d.png" alt="2D to 3D pseudo depth visualization" loading="lazy">
+          <img src="assets/images/stablizing.png" alt="Vision and inertial sensor based video stabilization" loading="lazy">
         </div>
         <div class="project-content">
-          <h3>2D→3D Visualization from Pseudo Depth</h3>
-          <p class="project-p">Rendered parallax 3D from single 2D images using pseudo depth. Implemented offscreen rendering & occlusion handling in OpenGL ES.</p>
-          <div class="project-tech">
-            <span class="tech-tag">OpenGL ES</span><span class="tech-tag">Android</span><span class="tech-tag">Graphics</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 5: Custom Object Tracking (OCI AI Services) -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/Custom_Object_Tracking.png" alt="Custom object tracking for OCI AI services" loading="lazy">
-        </div>
-        <div class="project-content">
-          <h3>Custom Object Tracking</h3>
-          <p class="project-p">Evaluated SOTA trackers, defined product flow, and launched support for customer use cases in OCI AI Services.</p>
-          <div class="project-tech">
-            <span class="tech-tag">Tracking</span><span class="tech-tag">Python</span><span class="tech-tag">OCI AI</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 6: Digital Ruler (Stereo Depth Estimation) -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/digital_ruler.png" alt="Stereo camera depth estimation digital ruler" loading="lazy">
-        </div>
-        <div class="project-content">
-          <h3>Digital Ruler (Stereo Depth Estimation)</h3>
-          <p class="project-p">Measured physical dimensions via stereo vision; improved calibration, adaptive correspondence, and built Android PoC pipeline.</p>
-          <div class="project-tech">
-            <span class="tech-tag">OpenCV</span><span class="tech-tag">Stereo Vision</span><span class="tech-tag">Matlab</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 7: Face Recognition with Synthetic Data -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/face_recognition.png" alt="Face recognition using synthetic data" loading="lazy">
-        </div>
-        <div class="project-content">
-          <h3>Face Recognition using Synthetic Data</h3>
-          <p class="project-p">Generated GAN-based faces, balanced depth vs. width of datasets, and defined optimal real–synthetic mix for robust training.</p>
-          <div class="project-tech">
-            <span class="tech-tag">GANs</span><span class="tech-tag">Python</span><span class="tech-tag">Face Recognition</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 8: People Detection & Counting -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/detecting_counting.png" alt="People detection and counting in lookdown views" loading="lazy">
-        </div>
-        <div class="project-content">
-          <h3>People Detection & Counting (Multi‑View)</h3>
-          <p class="project-p">Built detection and counting for top‑down/multi‑camera setups for enterprise use cases at Johnson Controls.</p>
-          <div class="project-tech">
-            <span class="tech-tag">Object Detection</span><span class="tech-tag">Multi‑View</span><span class="tech-tag">Python</span>
-          </div>
-        </div>
-      </article>
-
-      <!-- 9: Virtual Shot (Vision+IMU Stabilization) -->
-      <article class="project-card">
-        <div class="project-image">
-          <img src="assets/images/stablizing.png" alt="Vision inertial sensor based video stabilization" loading="lazy">
-        </div>
-        <div class="project-content">
-          <h3>Virtual Shot (Vision‑IMU Stabilization)</h3>
-          <p class="project-p">Designed capture pipeline combining object tracking and inertial sensors to create stabilized spin‑view videos; commercialized at Samsung.</p>
+          <p class="project-meta">Samsung R&amp;D</p>
+          <h3>Virtual Shot: Vision + IMU Stabilization</h3>
+          <p class="project-p">Capture pipeline fusing object tracking with inertial sensors to create stabilized spin-view videos. Shipped in Samsung Galaxy S6.</p>
           <div class="project-tech">
             <span class="tech-tag">Sensor Fusion</span><span class="tech-tag">Tracking</span><span class="tech-tag">Android</span>
           </div>
         </div>
       </article>
 
+      <article class="project-card" data-cat="ondevice">
+        <div class="project-image">
+          <img src="assets/images/2d_3d.png" alt="2D to 3D pseudo depth visualization" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Samsung R&amp;D · 2014–15</p>
+          <h3>2D → Pseudo-3D Visualization</h3>
+          <p class="project-p">Patented parallax rendering of a single 2D image as a pseudo-3D view using a depth map, offscreen rendering and occlusion handling in OpenGL ES. Samsung Best Paper Award at Samsung Global Conference 2016.</p>
+          <div class="project-tech">
+            <span class="tech-tag">OpenGL ES</span><span class="tech-tag">Depth Maps</span><span class="tech-tag">Android</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="ondevice">
+        <div class="project-image">
+          <img src="assets/images/digital_ruler.png" alt="Stereo camera depth estimation digital ruler" loading="lazy">
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Samsung R&amp;D</p>
+          <h3>Digital Ruler (Stereo Depth Estimation)</h3>
+          <p class="project-p">Measured real-world distances with a stereo camera: improved calibration, re-calibration for focal changes, adaptive correspondence search, and an end-to-end Android proof of concept.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Stereo Vision</span><span class="tech-tag">OpenCV</span><span class="tech-tag">Matlab</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="ondevice">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-images"></i><span class="panel-caption">align → time-lapse</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Samsung R&amp;D</p>
+          <h3>Selfie Everyday</h3>
+          <p class="project-p">End-to-end app that aligns everyday face photos into a smooth time-lapse selfie view.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Face Alignment</span><span class="tech-tag">Image Processing</span><span class="tech-tag">Android</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- ============ DATA & CONSULTING ============ -->
+
+      <article class="project-card" data-cat="data">
+        <div class="project-image project-image--panel project-image--white" aria-hidden="true">
+          <img class="panel-logo" src="assets/logos/datacluster.png" alt=""><span class="panel-caption">real-world data for AI</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">DataCluster Labs · 2020–22</p>
+          <h3>DataCluster Platform: AI Data Infrastructure</h3>
+          <p class="project-p">GCP pipeline (Cloud Run, Cloud Functions, Pub/Sub, Firestore, BigQuery) behind 100+ multimodal image-text benchmark datasets and 500K+ images, a low-cost semi-automated annotation workflow, and a crowdsourcing app with 200K users. Served 80+ international clients including Samsung and Boston Dynamics.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Multimodal Data</span><span class="tech-tag">GCP</span><span class="tech-tag">BigQuery</span><span class="tech-tag">Crowdsourcing</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="data">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-book-open"></i><span class="panel-caption">43K books → reasoning data</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Fractional CTO · S. Chand Publications</p>
+          <h3>Data Monetization for a Publisher</h3>
+          <p class="project-p">Derived 10 future-ready complex-reasoning datasets from a corpus of 43K book titles, wrote the technical business plan and go-to-market strategy, and onboarded 5 data-annotation vendors.</p>
+          <div class="project-tech">
+            <span class="tech-tag">Reasoning Datasets</span><span class="tech-tag">Language AI</span><span class="tech-tag">GTM Strategy</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" data-cat="data">
+        <div class="project-image project-image--panel" aria-hidden="true">
+          <i class="fa-solid fa-graduation-cap"></i><span class="panel-caption">personalized AI tutor</span>
+        </div>
+        <div class="project-content">
+          <p class="project-meta">Fractional CTO · Sajhe Sapne · In progress</p>
+          <h3>AI Tutor for Rural Women</h3>
+          <p class="project-p">Landscape research on the limits of today's AI tools for skill development, and a roadmap for a personalized AI tutor that helps young rural women launch modern careers.</p>
+          <div class="project-tech">
+            <span class="tech-tag">AI for Education</span><span class="tech-tag">LLMs</span><span class="tech-tag">Product Roadmap</span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="proj-more">
+      <button type="button" class="btn btn-secondary" id="proj-show-all" aria-expanded="false" aria-controls="projects-grid">Show all projects</button>
     </div>
   </div>
 </section>

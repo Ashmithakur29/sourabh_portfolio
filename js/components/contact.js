@@ -23,18 +23,15 @@ export function initializeContact() {
                 return;
             }
 
-            // Debug: Log form data
-            console.log('Form data before sending:');
-            for (let [key, value] of formData.entries()) {
-                console.log(`${key}: ${value}`);
+            // >>> REAL EMAIL SEND (EmailJS), or the visitor's email app if EmailJS isn't set up
+            const result = await sendEmailViaEmailJS(formData);
+
+            if (result === 'mailto') {
+                showNotification('Your email app is opening with the message ready. Just press Send.', 'success');
+            } else {
+                showNotification('Message sent successfully! I\'ll get back to you soon.', 'success');
+                contactForm.reset();
             }
-
-            // >>> REAL EMAIL SEND (EmailJS)
-            await sendEmailViaEmailJS(formData);
-
-            // Success
-            showNotification('Message sent successfully! We\'ll get back to you soon.', 'success');
-            contactForm.reset();
 
         } catch (error) {
             // Bubble up EmailJS error if present
@@ -82,6 +79,15 @@ async function sendEmailViaEmailJS(formData) {
     const SERVICE_ID  = ''; // e.g., 'service_xxx'
     const TEMPLATE_ID = '';  // e.g., 'template_xxx'
     const PUBLIC_KEY  = '';   // e.g., 'qwe123abc...'
+
+    // Until EmailJS is configured, fall back to the visitor's own email app with
+    // everything pre-filled, so the form still works for everyone.
+    if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY || typeof emailjs === 'undefined') {
+        const subject = payload.subject || 'Hello from your website';
+        const body = `${payload.message}\n\n— ${payload.name} (${payload.email})`;
+        window.location.href = `mailto:sourabhsinghyadav@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+        return 'mailto';
+    }
 
     // If you initialized in <head>, you can omit the third arg here.
     // Keeping it explicit is fine:

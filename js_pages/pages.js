@@ -125,14 +125,12 @@ function initializeAccessibility() {
         card.setAttribute('aria-labelledby', `card-title-${index}`);
     });
 
-    // Add skip links for keyboard navigation
-    addSkipLinks();
+    // Skip link now lives once in index.html (this used to add a new one on every page visit),
+    // and the whole-page Tab focus trap was removed: it trapped keyboard users and stacked
+    // a new listener on every visit. The router moves focus to the page heading instead.
 
     // Announce page changes to screen readers
     announcePageChange();
-
-    // Add focus management
-    initializeFocusManagement();
 }
 
 // Add skip links

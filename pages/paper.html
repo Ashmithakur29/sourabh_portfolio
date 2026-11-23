@@ -44,7 +44,7 @@
         </ul>
       </div>
 
-      <aside class="pub-aside" aria-label="Publication quick info">
+      <div class="pub-aside" aria-label="Publication quick info">
         <figure class="aside-card aside-card--text">
           <div class="aside-icon" aria-hidden="true"><i class="fa-solid fa-universal-access"></i></div>
           <figcaption class="aside-meta">
@@ -54,7 +54,7 @@
             </div>
           </figcaption>
         </figure>
-      </aside>
+      </div>
     </article>
 
     <!-- Paper 2: ICME 2018 -->
@@ -105,7 +105,7 @@
       </div>
 
       <!-- RIGHT: floating info card -->
-      <aside class="pub-aside" aria-label="Publication quick info">
+      <div class="pub-aside" aria-label="Publication quick info">
         <figure class="aside-card">
           <img src="assets/images/selfie-stitch-thumb.jpg"
                alt="Image stitching visualization showing selfie panorama creation">
@@ -116,7 +116,58 @@
             </div>
           </figcaption>
         </figure>
-      </aside>
+      </div>
     </article>
+
+    <!-- Paper 3: Samsung Global Conference 2016 -->
+    <article class="pub-hero" aria-labelledby="pub-title-3">
+      <div class="pub-main">
+        <header class="pub-head">
+          <h3 id="pub-title-3" class="pub-title">
+            Displaying 2D Images in a Pseudo-3D Environment
+          </h3>
+
+          <div class="pub-venue">
+            <span>Samsung Global Conference (SBPA)</span>
+            <span class="dot">·</span>
+            <time datetime="2016">2016</time>
+            <span class="dot">·</span>
+            <span>Primary author</span>
+          </div>
+        </header>
+
+        <section class="pub-abstract">
+          <h4 class="pub-subtitle">Summary</h4>
+          <p class="paper-p">
+            Renders a single 2D photo as an interactive pseudo-3D view using its depth map: the image is separated into
+            depth layers and re-composited with parallax, offscreen rendering and occlusion handling in OpenGL ES on Android.
+            Won the Samsung Best Paper Award; the underlying method is patented.
+          </p>
+        </section>
+
+        <ul class="pub-tags" aria-label="Keywords">
+          <li>Depth Maps</li>
+          <li>3D Rendering</li>
+          <li>OpenGL ES</li>
+          <li>Mobile Imaging</li>
+        </ul>
+      </div>
+
+      <div class="pub-aside" aria-label="Publication quick info">
+        <figure class="aside-card">
+          <img src="assets/images/2d_3d.png" alt="2D image rendered as a pseudo-3D view">
+          <figcaption class="aside-meta">
+            <div class="pill">
+              <div class="pill-top">2016</div>
+              <div class="pill-bottom">Best Paper</div>
+            </div>
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <p class="papers-scholar">
+      <a href="https://scholar.google.com/citations?user=R6HuuvIAAAAJ&amp;hl=en" target="_blank" rel="noopener"><i class="fa-brands fa-google-scholar" aria-hidden="true"></i> View all on Google Scholar</a>
+    </p>
   </div>
 </section>
